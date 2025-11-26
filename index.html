@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Thanksgiving!</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg1: #15100b;
+  --bg2: #251c16;
+  --text1: #f4d6b5;
+  --text2: #ffb77b;
+  --card-bg: #2d2219;
+  --btn-bg: #ff8c42;
+  --btn-hover: #e67830;
+
+  --snow-color: #fff;
+  --snow-outline: rgba(255,255,255,0.25);
+
+  --lights1: #ff9c45;
+  --lights2: #ffd18f;
+}
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(var(--bg1), var(--bg2));
+  background-repeat: no-repeat;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--text1);
+  overflow-x: hidden;
+  transition: 0.4s ease;
+}
+
+header {
+  text-align: center;
+  padding: 70px 20px 30px;
+}
+.title { font-size: 3em; color: var(--text2); }
+.subtitle { font-size: 1.3em; margin-top: 10px; color: var(--text2); }
+
+.handwriting {
+  opacity: 0;
+  animation: reveal 3s forwards ease;
+}
+.handwriting:nth-child(1) { animation-delay: 0.2s; }
+.handwriting:nth-child(2) { animation-delay: 0.7s; }
+.handwriting:nth-child(3) { animation-delay: 1.3s; }
+
+@keyframes reveal {
+  from { opacity: 0; filter: blur(10px); }
+  to { opacity: 1; filter: blur(0px); }
+}
+
+.card {
+  background: var(--card-bg);
+  width: 90%;
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.25);
+  animation: glow-border 3s infinite alternate;
+}
+@keyframes glow-border {
+  0% { outline: 6px solid var(--lights1); outline-offset: -10px; }
+  100% { outline: 6px solid var(--lights2); outline-offset: -10px; }
+}
+
+.turkey { width: 190px; animation: bounce 3s infinite ease-in-out; }
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.text { line-height: 1.6; font-size: 1.1em; margin-top: 20px; }
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: var(--snow-color);
+  font-size: 1.3em;
+  pointer-events: none;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 8px var(--snow-outline));
+  animation: snow linear infinite;
+}
+@keyframes snow {
+  to { transform: translateY(120vh) rotate(360deg); }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 class="title handwriting">Happy Thanksgiving!</h1>
+  <p class="subtitle handwriting">Warm wishes from Sumit Arora</p>
+</header>
+
+<div class="card">
+  <img class="turkey" src="turkey.png">
+
+  <h2 class="handwriting">Thank you for your trust & support</h2>
+
+  <p class="handwriting text">
+    This holiday season, I’m grateful for you.
+    Your trust inspires me every day.
+    Wishing you joy and a beautiful season ahead.
+  </p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  for (let i = 0; i < 50; i++) {
+    const s = document.createElement("div");
+    s.className = "snow";
+    s.textContent = "❄";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDuration = 4 + Math.random() * 5 + "s";
+    s.style.fontSize = 0.7 + Math.random() * 1.5 + "em";
+    document.body.appendChild(s);
+  }
+});
+</script>
+
+</body>
+</html>
